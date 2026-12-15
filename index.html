@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Mostafa – Electrical Design Engineer</title>
+<meta name="description" content="Portfolio of Youssef Mostafa Mohamed, electrical design engineer in Cairo: power distribution, lighting design, Revit electrical BIM and engineering automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1628; --panel:#10233f; --line:#23416b; --blue:#3b8eea; --sky:#7cc4ff;
+  --text:#e6edf7; --muted:#9bb0cc;
+  --head:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;letter-spacing:.01em}
+h2{font-size:2.1rem;margin-bottom:28px}
+h3{font-size:1.35rem;margin-bottom:6px}
+p{max-width:68ch}
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+nav b{font-family:var(--head);font-size:1.2rem;font-weight:600;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{color:var(--muted);text-decoration:none;font-size:.95rem;white-space:nowrap}
+nav li a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:64px 0 72px;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,4.8rem);margin-bottom:14px}
+.hero .role{font-family:var(--head);font-size:1.5rem;color:var(--sky);margin-bottom:20px}
+.hero p{color:var(--muted);margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:500;border:1px solid var(--blue)}
+.btn.primary{background:var(--blue);color:#06101f}
+.btn.primary:hover{background:var(--sky)}
+.btn.ghost{color:var(--text)}
+.btn.ghost:hover{background:var(--panel)}
+.sld{width:100%;height:auto}
+.sld .w{stroke:var(--blue);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sld .box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.sld text{fill:var(--muted);font:500 12px var(--body)}
+.sld .bar{stroke:var(--sky);stroke-width:5;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .sld .w{animation:draw 2.2s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+/* generic blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.card p{color:var(--muted);font-size:1rem}
+.card ul{margin:12px 0 0 18px;color:var(--muted);font-size:1rem}
+.card li{margin-bottom:4px}
+.tag{display:inline-block;margin-bottom:12px;padding:2px 10px;border:1px solid var(--blue);border-radius:99px;color:var(--sky);font-size:.85rem}
+.tag.dev{border-color:#8a7a3a;color:#e6cf7a}
+.when{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+
+/* experience timeline */
+.job{display:grid;grid-template-columns:180px 1fr;gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:first-of-type{padding-top:0}
+.job .when{margin:0}
+.job ul{margin:10px 0 0 18px;color:var(--muted)}
+
+/* skills */
+.skills dt{font-family:var(--head);font-size:1.2rem;margin-bottom:6px}
+.skills dd{color:var(--muted);margin-bottom:22px;font-size:1rem}
+
+/* training table */
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:1.05rem;color:var(--sky);font-weight:600}
+td:last-child{color:var(--muted)}
+.scroll{overflow-x:auto}
+
+/* contact */
+.contact a.line{display:block;font-size:1.3rem;margin-bottom:8px;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;width:fit-content}
+.contact a.line:hover{border-color:var(--sky)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .job{grid-template-columns:1fr}
+  nav b{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Youssef Mostafa</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#automation">BIM &amp; Automation</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Youssef Mostafa</h1>
+      <div class="role">Electrical Design Engineer</div>
+      <p>Power distribution, lighting design and electrical BIM. I graduated in Electrical Power Engineering from Helwan University in 2024 and have worked at ECG for about a year. I also build Revit tools that take over repetitive electrical design work.</p>
+      <div class="btns">
+        <a class="btn primary" href="YousefMostafa-CV.pdf" download>Download CV</a>
+        <a class="btn ghost" href="#projects">See projects</a>
+      </div>
+    </div>
+    <!-- Single line diagram: incoming supply, main breaker, busbar, feeders to loads -->
+    <svg class="sld" viewBox="0 0 400 340" role="img" aria-label="Single line diagram: incoming supply feeding a main breaker, busbar and three load feeders">
+      <text x="200" y="18" text-anchor="middle">Incoming supply</text>
+      <path class="w" pathLength="1" d="M200 28V84"/>
+      <rect class="box" x="178" y="84" width="44" height="34" rx="4"/>
+      <text x="232" y="106">Main breaker</text>
+      <path class="w" pathLength="1" d="M200 118V160"/>
+      <path class="bar" d="M60 160H340"/>
+      <text x="60" y="148">Busbar</text>
+      <path class="w" pathLength="1" d="M90 160V200M200 160V200M310 160V200"/>
+      <rect class="box" x="72" y="200" width="36" height="28" rx="4"/>
+      <rect class="box" x="182" y="200" width="36" height="28" rx="4"/>
+      <rect class="box" x="292" y="200" width="36" height="28" rx="4"/>
+      <path class="w" pathLength="1" d="M90 228V270M200 228V270M310 228V270"/>
+      <text x="90" y="296" text-anchor="middle">Lighting</text>
+      <text x="200" y="296" text-anchor="middle">Sockets</text>
+      <text x="310" y="296" text-anchor="middle">Motors</text>
+      <circle cx="90" cy="276" r="6" fill="#0a1628" stroke="#7cc4ff" stroke-width="2"/>
+      <circle cx="200" cy="276" r="6" fill="#0a1628" stroke="#7cc4ff" stroke-width="2"/>
+      <circle cx="310" cy="276" r="6" fill="#0a1628" stroke="#7cc4ff" stroke-width="2"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>B.Sc. Electrical Engineering</h3>
+        <div class="when">Helwan University, 2018 to 2024</div>
+        <p>Specialised in electrical power distribution and control systems.</p>
+        <ul>
+          <li>Graduation project: power distribution and light-current design for an administrative building.</li>
+          <li>Additional project: colour mixer using Arduino with PLC integration.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How I work</h3>
+        <p>I design from the load schedule up: loads, panels, feeders, protection, then drawings and quantities. In Revit I model the electrical system and keep the data in the model, so schedules, tags and BOQs stay consistent when the design changes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Currently, about 1 year</div>
+      <div>
+        <h3>Electrical Design Engineer, ECG</h3>
+        <ul>
+          <li>Electrical design and Revit MEP modelling for building projects: power distribution, lighting and light-current systems.</li>
+          <li>Panel schedules, feeder and cable tray sizing, and coordination of the electrical model with other disciplines.</li>
+          <li>Built internal Revit tools to speed up cable tray sizing, circuit wiring and schedule data.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Nov 2021 to Sep 2022</div>
+      <div>
+        <h3>Project Manager, Locxpress Translation Company</h3>
+        <p>Managed project timelines and team coordination to deliver on time and keep quality under control.</p>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">2020 to 2022</div>
+      <div>
+        <h3>Volunteer, IEEE Helwan Student Branch</h3>
+        <p>Talent management in Human Resources (2020 to 2021), then sponsorship and event budgeting in Financial Resources (2021 to 2022).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Electrical design</dt>
+      <dd>Power distribution, lighting design, panel sizing, single line diagrams, BOQ preparation, light-current systems, substation design.</dd>
+      <dt>BIM and drawing</dt>
+      <dd>Revit (intermediate): electrical modelling, linked architectural models, levels, views, schedules, shared parameters and tags. AutoCAD for drawings.</dd>
+      <dt>Lighting and analysis</dt>
+      <dd>DIALux and DIALux EVO for lighting calculations, EKTS for electrical calculations.</dd>
+      <dt>Automation</dt>
+      <dd>pyRevit extensions and Dynamo scripts for Revit electrical workflows.</dd>
+      <dt>Control</dt>
+      <dd>Classic control, PLC programming, Factory I/O, LogixPro, industrial panel building.</dd>
+      <dt>Office</dt>
+      <dd>Microsoft Word, Excel and PowerPoint.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="cols">
+      <!-- ADD ECG PROJECT CARDS HERE: copy a card below and fill in name, location, scope, your role, screenshots -->
+      <div class="card">
+        <span class="tag">Graduation project</span>
+        <h3>Administrative building</h3>
+        <p>Complete electrical power distribution and light-current design for an administrative building.</p>
+        <ul>
+          <li>Load estimation and panel distribution</li>
+          <li>Lighting and socket layouts</li>
+          <li>Single line diagrams and BOQ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Personal project</span>
+        <h3>Arduino colour mixer with PLC</h3>
+        <p>A colour mixing rig controlled by an Arduino and integrated with a PLC, built to practise control logic and sensor-to-controller wiring.</p>
+      </div>
+      <div class="card">
+        <span class="tag">ECG</span>
+        <h3>Company projects</h3>
+        <p>Case studies from my work at ECG, with scope, systems designed and Revit views, are being added here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="automation">
+  <div class="wrap">
+    <h2>BIM and automation</h2>
+    <p style="color:var(--muted);margin-bottom:28px">Tools I build for Revit so repeated electrical design steps happen once, in the model, with the numbers visible. They run on Revit 2025 to 2027.</p>
+    <div class="cols">
+      <div class="card">
+        <span class="tag dev">In development</span>
+        <h3>Cable Tray Router</h3>
+        <p>A pyRevit extension that reads the loads of a selected panel and sizes breaker, cable and cable tray width. It writes the calculated width and load data into the tray's Mark parameter, including fittings.</p>
+        <ul>
+          <li>Several panels can share one tray</li>
+          <li>Neutral sized per load, full or reduced</li>
+          <li>Heights referenced to the slab</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag dev">In development</span>
+        <h3>Cable Tray Editor and Export</h3>
+        <p>The editor reads a tray's Mark, lets you change the loads, then recalculates and rewrites widths for every tray carrying them. The export sends every tray with its panel, loads and calculations to Excel.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Dynamo</span>
+        <h3>Circuit wiring script</h3>
+        <p>Draws wires between the elements of electrical circuits already in the model, with no more than two wires on each element, for the active view or the whole project.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Revit data</span>
+        <h3>Shared parameters</h3>
+        <p>Shared parameter files for fire alarm and light-current devices (device name, number, loop, panel, rack) and for a quantity takeoff schedule following MasterFormat numbering, so tags and schedules read from the same data.</p>
+      </div>
+      <div class="card">
+        <span class="tag dev">In development</span>
+        <h3>Generator family</h3>
+        <p>A Revit generator family built with pyRevit from an IFC model, plan and elevation DWG views and 3D references.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="wrap">
+    <h2>Training</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Provider</th><th>Year</th><th>Topics</th></tr></thead>
+      <tbody>
+        <tr><td>HA Consultant Group</td><td>2023</td><td>Classic control, PLC basics, electric motor and drive programming</td></tr>
+        <tr><td>ECCT Panel Builder Company</td><td>2023</td><td>Industrial panel building</td></tr>
+        <tr><td>Eduvate</td><td>2022</td><td>Professional distribution course</td></tr>
+        <tr><td>IEEE-HSB</td><td>2021</td><td>Solar energy: system components and design</td></tr>
+        <tr><td>South Cairo Electricity Distribution Co.</td><td>2021</td><td>Electrical distribution training</td></tr>
+        <tr><td>Eng. Mohamed Emam Courses</td><td>2020 to 2021</td><td>Power distribution, light current, substation design</td></tr>
+        <tr><td>Network and Training Center, Helwan</td><td>2020</td><td>Electrical transmission networks and communications</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p style="color:var(--muted);margin-bottom:24px">Based in Cairo, Egypt. Open to conversations about electrical design and BIM work.</p>
+    <a class="line" href="mailto:yousefmkh15@gmail.com">yousefmkh15@gmail.com</a>
+    <a class="line" href="tel:+201158835008">+20 115 883 5008</a>
+    <!-- Add your LinkedIn: <a class="line" href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a> -->
+    <div class="btns" style="margin-top:24px">
+      <a class="btn primary" href="YousefMostafa-CV.pdf" download>Download CV</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Youssef Mostafa Mohamed, Electrical Design Engineer</div></footer>
+
+</body>
+</html>
